@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>週末コーヒー教室 日程を選んで申し込む（監視検証用デモ）</title>
+  <style>
+    body { font-family: sans-serif; max-width: 520px; margin: 48px auto; padding: 0 20px; color: #222; line-height: 1.7; }
+    .notice { background: #f3f3f3; padding: 8px 12px; font-size: 14px; }
+    label { display: block; margin: 24px 0 6px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; }
+    button { margin-top: 16px; padding: 12px 32px; font-size: 16px; color: #fff; background: #1a5fb4; border: 0; border-radius: 6px; cursor: pointer; }
+    button:disabled { background: #999; cursor: not-allowed; }
+    #complete-message { margin-top: 24px; font-weight: bold; }
+    footer { margin-top: 48px; font-size: 12px; color: #666; }
+  </style>
+</head>
+<body>
+  <p class="notice">監視の検証用に作った架空のページです。入力内容はどこにも送信されません。</p>
+  <h1>週末コーヒー教室</h1>
+  <p>日程を選んで申し込めます。</p>
+  <form id="apply-form">
+    <label for="class-select">日程</label>
+    <select id="class-select" name="class" required disabled>
+      <option value="">読み込み中…</option>
+    </select>
+    <label for="nickname">ニックネーム</label>
+    <input id="nickname" name="nickname" autocomplete="off" required>
+    <button id="apply-button" type="submit" disabled>申し込む</button>
+  </form>
+  <p id="complete-message" role="status"></p>
+  <footer>ページの版: v1</footer>
+  <script>
+    const MENU_URL = 'https://tomoyakato-292.github.io/coffee-menu-api/menu.json';
+    const select = document.getElementById('class-select');
+    const button = document.getElementById('apply-button');
+
+    fetch(MENU_URL, { cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('メニューを読み込めませんでした（HTTP ' + response.status + '）');
+        }
+        return response.json();
+      })
+      .then((menu) => {
+        select.innerHTML = '';
+        for (const item of menu.classes) {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = item.date + ' ' + item.title;
+          select.appendChild(option);
+        }
+        select.disabled = false;
+        button.disabled = false;
+      })
+      .catch((error) => {
+        select.innerHTML = '<option value="">日程を読み込めませんでした</option>';
+        console.error(error.message);
+      });
+
+    document.getElementById('apply-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('complete-message').textContent = '申し込みが完了しました';
+    });
+  </script>
+</body>
+</html>
