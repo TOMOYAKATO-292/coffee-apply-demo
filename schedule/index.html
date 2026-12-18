@@ -19,7 +19,7 @@
 <body>
   <p class="notice">監視の検証用に作った架空のページです。入力内容はどこにも送信されません。</p>
   <h1>週末コーヒー教室</h1>
-  <p>日程を選んで申し込めます。</p>
+  <p>日程を選んで申し込めます。定員は各回6名です。</p>
   <form id="apply-form">
     <label for="class-select">日程</label>
     <select id="class-select" name="class" required disabled>
@@ -30,7 +30,7 @@
     <button id="apply-button" type="submit" disabled>申し込む</button>
   </form>
   <p id="complete-message" role="status"></p>
-  <footer>ページの版: v1</footer>
+  <footer>ページの版: v2</footer>
   <script>
     const MENU_URL = 'https://tomoyakato-292.github.io/coffee-menu-api/menu.json';
     const select = document.getElementById('class-select');
